@@ -1,6 +1,6 @@
-// Salas do site público: sinalização por MQTT (dois servidores públicos, em paralelo) e ligação direta WebRTC entre os celulares.
+// Salas do site público: sinalização por MQTT (servidores públicos em paralelo, um deles na porta 443) e ligação direta WebRTC entre os celulares.
 // Só passam apelido, configuração do carro e posição na corrida.
-(()=>{const BROKERS=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
+(()=>{const BROKERS=window.__BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
 const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
 function join(name){return new Promise((ok,no)=>{const id=rid(),topic='growse-arrancada/v1/'+name,st={},P=new Map(),L=new Set(),C=[];let q=Date.now(),dirty=0,tM=0,done=0,dead=0;
  const snap=()=>[{peer:id,presence:{...st},sameTab:true,isMe:true,kind:'viewer'},...[...P].filter(([,p])=>p.presence).map(([k,p])=>({peer:k,presence:p.presence,sameTab:false,isMe:false,kind:'viewer'}))];
@@ -20,6 +20,6 @@ function join(name){return new Promise((ok,no)=>{const id=rid(),topic='growse-ar
  const tick=setInterval(()=>{const n=Date.now();for(const[k,p]of P)if(n-p.last>9000)drop(k);const beat=n-tM>1500;if(!dirty&&!beat)return;if(dirty)q++;const o={i:id,q,s:st},m=JSON.stringify(o);let all=P.size>0;for(const p of P.values()){if(p.dc&&p.dc.readyState=='open'){try{p.dc.send(m)}catch(e){all=false}}else all=false}if(beat||(!all&&n-tM>75)){pub(o);tM=n}else if(!all)return;dirty=0},33);
  const bye=()=>{const o={i:id,bye:1};pub(o);for(const p of P.values())try{p.dc&&p.dc.send(JSON.stringify(o))}catch(e){}};addEventListener('pagehide',bye);
  const room={name,presence:async p=>{for(const k in p)p[k]===null?delete st[k]:st[k]=p[k];dirty=1;setTimeout(fire,0)},peers:snap,onPeers:f=>{L.add(f);setTimeout(fire,0);return()=>L.delete(f)},leave:async()=>{bye();dead=1;clearInterval(tick);L.clear();removeEventListener('pagehide',bye);for(const p of P.values())p.pc&&p.pc.close();setTimeout(()=>C.forEach(c=>c.end()),300)}};
- for(const b of BROKERS){try{const c=mqtt.connect(b,{clientId:'growse_'+id+'_'+C.length,connectTimeout:9000,reconnectPeriod:2500,keepalive:25,clean:true});c.on('connect',()=>c.subscribe(topic,{qos:0},e=>{if(!e){dirty=1;tM=0;if(!done){done=1;ok(room)}}}));c.on('message',(_,m)=>recv(m.toString()));c.on('error',()=>{});C.push(c)}catch(e){}}
+ for(const b of BROKERS){try{const c=mqtt.connect(b,{clientId:'growse_'+id+'_'+C.length,connectTimeout:9000,reconnectPeriod:2500,keepalive:25,clean:true});c.on('connect',()=>c.subscribe(topic,{qos:0},e=>{if(!e){dirty=1;tM=0;if(!done){done=1;ok(room)}}}));c.on('message',(_,m)=>recv(m.toString()));c.on('error',()=>{});c.on('connect',()=>{(window.__br=window.__br||{})[b]='conectado'});c.on('close',()=>{(window.__br=window.__br||{})[b]='sem conexão'});C.push(c)}catch(e){}}
  setTimeout(()=>{if(!done){done=1;dead=1;clearInterval(tick);C.forEach(c=>c.end(true));no({code:'upstream_error'})}},14000)})}
 window.PUB=1;window.claude={use:async n=>n=='room'?{join}:null}})();
