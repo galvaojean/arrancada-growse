@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste de conexão</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>body{margin:0;padding:24px 16px;background:#1b1518;color:#fff6ee;font:18px/1.5 system-ui,sans-serif}h1{font-size:30px;margin:0 0 8px}p{margin:6px 0}</style></head><body>
+<h1>Teste de conexão</h1><p>Abra esta página nos dois celulares ao mesmo tempo.</p><div id="o"></div>
+<script src="lib/mqtt.min.js"></script><script src="net.js"></script><script>{
+const o=document.getElementById('o'),L={},w=(k,t)=>{if(!L[k]){L[k]=document.createElement('p');o.append(L[k])}L[k].textContent=k+': '+t};
+w('3D neste aparelho',document.createElement('canvas').getContext('webgl2')?'sim':'não');
+Promise.all(['assets/car.glb','assets/tread.png','lib/three.min.js','index.html'].map(async f=>{const r=await fetch(f);return r.ok?(await r.arrayBuffer()).byteLength:0})).then(a=>w('Arquivos do jogo',a.every(Boolean)?'todos carregados, '+(a.reduce((x,y)=>x+y)/1e6).toFixed(1)+' MB':'faltando')).catch(()=>w('Arquivos do jogo','erro'));
+w('Sala','conectando');const t0=performance.now();let pt=0,at=0,best=1e9;
+claude.use('room').then(r=>r.join('teste-conexao')).then(rm=>{w('Sala','conectada em '+Math.round(performance.now()-t0)+' ms');w('Outro aparelho','aguardando');
+ rm.onPeers(({peers})=>{const q=peers.find(p=>!p.sameTab);if(!q){w('Outro aparelho','aguardando');return}const k=q.presence.ck;if(k&&k.t!=pt){pt=k.t;at=Date.now();if(k.e){best=Math.min(best,at-k.e-k.h);}}w('Outro aparelho','encontrado'+(best<1e9?', ida e volta de '+best+' ms':''));w('Ligação direta',window.__p2p?'sim':'ainda não, usando o servidor')});
+ setInterval(()=>rm.presence({ck:{t:Date.now(),e:pt,h:pt?Date.now()-at:0}}),500)}).catch(()=>w('Sala','não conectou'))}
+</script></body></html>
