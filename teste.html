@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste de conexão</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <style>body{margin:0;padding:24px 16px;background:#1b1518;color:#fff6ee;font:18px/1.45 system-ui,sans-serif}h1{font-size:30px;margin:0 0 8px}h2{font-size:26px;margin:14px 0}p{margin:6px 0}</style></head><body>
 <h1>Teste de conexão</h1><p>O teste cria uma TV e 6 celulares virtuais neste aparelho e vê se todos se encontram. Leva até 40 segundos.</p><h2 id="r">Testando…</h2><div id="o"></div>
-<script src="lib/mqtt.min.js"></script><script src="net.js?7"></script><script>{
+<script src="lib/mqtt.min.js"></script><script src="net.js?8"></script><script>{
 const o=document.getElementById('o'),L={},w=(k,t)=>{if(!L[k]){L[k]=document.createElement('p');o.append(L[k])}L[k].textContent=k+': '+t};
 w('3D neste aparelho',document.createElement('canvas').getContext('webgl2')?'sim':'não');w('Tela',innerWidth+' x '+innerHeight+', densidade '+devicePixelRatio);
 const code='turma-t'+Math.random().toString(36).slice(2,8),t0=performance.now(),T=()=>((performance.now()-t0)/1000).toFixed(1)+' s',N=6;let met=0;
