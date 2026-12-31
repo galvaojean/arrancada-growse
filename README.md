@@ -6,7 +6,10 @@ Site estático, sem etapa de build.
 - `index.html`: o jogo
 - `net.js`: salas (MQTT para sinalização e WebRTC entre os celulares)
 - `assets/car.glb`: modelo base "Car Concept", de Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0, simplificado e sem logos (`tools/` tem os scripts)
-- `assets/carros.bin`: carros próprios, desenhados em código (`tools/carros/`: `node bin.mjs` gera o arquivo)
+- `assets/`: arquivos pesados com um código no nome, que muda quando o conteúdo muda (assim ninguém recebe versão velha). `carros` são os carros de corrida, `crimson` é a versão completa do Growse Crimson, `garagem` e `gar_*` são a garagem com a luz já calculada, `pessoas` são as pessoas
+- `tools/crimson/`: fontes do Growse Crimson e da garagem. `node bin.mjs` gera o carro; `garagem.py`, `assa.py`, `limpa.py` e `expo.py` montam a garagem no Blender (`pip install bpy`), calculam a luz e gravam os arquivos
+- `teste.html`: abre uma TV e seis celulares de mentira e mostra se a conexão funciona naquele aparelho
+- `tools/carros/`: demais carros
 - `assets/pessoas.bin`: modelos e público já esculpidos (gerado por `tools/bake.py`)
 - `sw.js`: guarda os arquivos pesados no celular, para abrir rápido da segunda vez em diante
 

@@ -1,0 +1,8 @@
+import{lataria}from'./lataria.mjs';import{pecas}from'./pecas.mjs';import{roda}from'./roda.mjs';import{Carro,esp,poe,PI,torno}from'./geo.mjs';import fs from'fs';
+export function crimson(o={}){const car=new Carro(),L=lataria(null,{h:o.h||.013,alvo:o.alvo||30000}),LE={pd:'pe',pt:'pf'};
+ for(const[pn,mt,m]of L.saida){const mm=mt=='preto'?'misto':mt,op=mt=='preto'?{c:'#0d0d0f',r:.55}:{};car.bota(pn,mm,m,op);car.bota(LE[pn]||pn,mm,esp(m),op)}
+ pecas(car);return car}
+const J=c=>{const J={};for(const k in c.g){const g=c.g[k];J[k]={p:g.p.flat().map(v=>+v.toFixed(5)),n:g.n.flat().map(v=>+v.toFixed(4)),c:g.c.flat().map(v=>+v.toFixed(4)),rm:g.rm.flat(),u:g.u.flat(),i:g.i}}return J};
+if(process.argv[1].endsWith('carro.mjs')){const t=Date.now(),c=crimson({h:+process.argv[2]||.013});let T=0;for(const k in c.g)T+=c.g[k].i.length/3;fs.writeFileSync('out/carro.json',JSON.stringify(J(c)));
+ const w=new Carro(),r=roda();for(const x of[1.29,-1.34])for(const s of[1,-1]){const f=m=>{const q=poe(m,[0,0,0],s<0?[0,PI,0]:[0,0,0]);return poe(q,[x,.324,s*.775])};w.bota('fixo','piano',f(r.aro),{});for(const[m,o]of[...r.mis,...r.disco])w.bota('fixo','misto',f(m),o);w.bota('fixo','misto',f(poe(r.pinca,[0,0,0],[0,0,s*(x>0?1:-1)>0?2.8:.35])),{c:'#b00d18',r:.25});w.bota('fixo','misto',f(torno([[.247,.082],[.256,.096],[.270,.108],[.290,.112],[.306,.108],[.316,.099],[.3225,.086],[.3235,.063],[.3165,.0625],[.3165,.0545],[.3238,.054],[.324,.026],[.3165,.0255],[.3165,.0175],[.324,.017],[.324,-.017],[.3165,-.0175],[.3165,-.0255],[.324,-.026],[.3238,-.09],[.316,-.105],[.29,-.112],[.247,-.09]],96)),{c:'#0b0b0c',r:.82})}
+ let W=0;for(const k in w.g)W+=w.g[k].i.length/3;fs.writeFileSync('out/rodas.json',JSON.stringify(J(w)));console.log(Date.now()-t+'ms',T,'rodas',W)}
