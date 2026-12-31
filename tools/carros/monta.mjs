@@ -18,6 +18,9 @@ export function monta(D,{h=.022,alvo=5200}={}){
  if(D.bp)for(const w of D.bp){const a=rpoly(w,.008);M.cut(p=>a(p[0],p[1]),2,0,t=>t[3]==0&&sd(t))}
  {const a=rpoly([[-wsb[0]-.02,D.cowl[1]-.035],[wsb[0]+.02,D.cowl[1]-.035],[wsb[0]-.01,by+.03],[-wsb[0]+.01,by+.03]],.02);M.cut(p=>a(p[2],p[1]),2,0,t=>t[3]==0&&tn(t,P)[1]>.3&&cy(t,P,0)>D.cowl[0]-.22&&cy(t,P,0)<D.cowl[0]+.09)}
  const blb=D.blb||[.64,.56],t2=D.bltop[1]-(D.blt||.045),b2=D.blbase[1]+(D.bly||.04);if(!D.semvidro)win([[0,b2],[blb[0],b2],[blb[1],t2],[-blb[1],t2],[-blb[0],b2]],.05,bk,p=>[p[2],p[1]]);
+ if(D.copa)for(const t of M.T)if(t[3]==0&&cy(t,P,1)>D.copa&&cy(t,P,0)<D.cowl[0]+.02&&cy(t,P,0)>(D.copaX||-9))t[3]=7;
+ for(const w of D.lado||[]){const a=rpoly(w.P,w.r||.02);M.cut(p=>a(p[0],p[1])-(w.b||0),2,0,t=>t[3]==0&&cy(t,P,2)>.5&&tn(t,P)[2]>-.2)}
+ for(const w of D.cima||[]){const a=rpoly(w.P,w.r||.02);M.cut(p=>a(p[2],p[0]),2,0,t=>(t[3]==0||t[3]==7)&&tn(t,P)[1]>.25)}
  // faróis, lanternas e grades
  const box={};for(const[k,R]of[['farol',3],['lanterna',4],['grade',5],['preto',2],['cromo',8]])for(const w of D[k]||[]){const a=rpoly(w.P,w.r||.02),f=w.f!=null?w.f:k=='lanterna'?-1:1,okk=t=>{const n=tn(t,P);return t[3]!=6&&t[3]!=1&&(f>0?n[0]>(w.n||-.05)&&cy(t,P,0)>(w.x||0):n[0]<-(w.n||-.05)&&cy(t,P,0)<(w.x||0))},u=p=>w.lado?[p[0],p[1]]:[p[2],p[1]];if(w.b)M.cut(p=>a(...u(p))-w.b,2,0,t=>t[3]==0&&okk(t));M.cut(p=>a(...u(p)),R,0,okk);if(R>2&&R<6){const b=[1e9,-1e9,1e9,-1e9];for(const q of w.P){b[0]=Math.min(b[0],q[0]);b[1]=Math.max(b[1],q[0]);b[2]=Math.min(b[2],q[1]);b[3]=Math.max(b[3],q[1])}(box[R]=box[R]||[]).push(b)}}
  // caixas de roda

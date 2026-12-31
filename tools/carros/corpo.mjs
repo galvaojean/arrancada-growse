@@ -17,11 +17,11 @@ export function field(D){
  let nw=nl(c0,h0,1);if(nw[1]<0)nw=[-nw[0],-nw[1]];let nb=nl(b0,b1,1);if(nb[0]>0)nb=[-nb[0],-nb[1]];
  const wcv=D.wcv||.16,bcv=D.bcv||.12,lean=D.lean||.36,gcv=D.gcv||.12,crown=D.crown||.05,rcr=D.rcr||.07,kg=k.g||.09,kgr=k.gr||.13,kgw=k.gw||.09,kj=k.j||.025,yb=D.yb;
  const fl=D.flare||.018,flw=D.flw||.075;
- const low=(x,y,z)=>{const u=z/hw,u2=u*u;let w=W(x)*Sc(y);for(const a of ax){const d=Math.hypot(x-a,y-D.R)-Ra;if(d>-.12&&d<.3)w+=fl*Math.exp(-((d-.015)/flw)*((d-.015)/flw))*ss(D.flt||1.02,(D.flt||1.02)-.25,y)*(d<.015?1:1)}
+ const low=(x,y,z)=>{const u=z/hw,u2=u*u;let w=W(x)*Sc(y);for(const a of ax){const d=Math.hypot(x-a,y-D.R)-Ra;if(d>-.12&&d<.3)w+=(a==D.xr&&D.flr||fl)*Math.exp(-((d-.015)/flw)*((d-.015)/flw))*ss(D.flt||1.02,(D.flt||1.02)-.25,y)*(d<.015?1:1)}
   if(D.line)for(const L of D.line){const yy=L.y+(L.s||0)*x,q=y-yy;w+=L.d*Math.exp(-Math.abs(q)/(q>0?L.h:L.h*1.6))*ss(L.x0,L.x0+.4,x)*ss(L.x1,L.x1-.4,x)}
   if(D.waist)w-=D.waist*Math.exp(-Math.pow((y-(D.wy||.5))/(D.wh||.13),2))*ss(D.xr+Ra+.02,D.xr+Ra+.3,x)*ss(D.xf-Ra-.02,D.xf-Ra-.3,x);
   const s=z-w;let tp=T(x)-crown*u2;if(D.bulge){const b=D.bulge;tp+=b.h*Math.exp(-Math.pow(z/b.w,6))*ss(b.x0,b.x0+.3,x)*ss(b.x1,b.x1-.35,x)}if(D.crest){const b=D.crest;tp+=b.h*Math.exp(-Math.pow((z-b.z)/b.w,2))*ss(b.x0,b.x0+.4,x)*(b.x1==null?1:ss(b.x1,b.x1-.4,x))}
-  if(D.hip){const b=D.hip;tp+=b.h*Math.exp(-Math.pow((x-b.x)/b.w,2))*ss(.45,.85,u)}
+  if(D.canal)for(const b of D.canal)tp-=b.h*Math.exp(-Math.pow((z-b.z-(b.s||0)*(x-1))/b.w,2))*ss(b.x0,b.x0+.4,x)*ss(b.x1,b.x1-.3,x);if(D.hip){const b=D.hip;tp+=b.h*Math.exp(-Math.pow((x-b.x)/b.w,2))*ss(.45,.85,u)}
   const t=y-tp,f=x-(Nx(y)-fc[0]*u2-fc[1]*u2*u2*u2),r=(Tx(y)+rc[0]*u2+rc[1]*u2*u2*u2)-x,b=Bt(x)-y;
   let F=smax(s,t,kst);F=smax(F,f,lp(kfs,kft,ss(.35,.75,y)*ss(.75,.3,u)));F=smax(F,r,lp(krs,krt,ss(.35,.8,y)*ss(.75,.3,u)));return smax(F,b,kb)};
  const gh=(x,y,z)=>{const u=z/hw,dy=y-yb,s=(z-(Gw(x)-lean*dy-gcv*dy*Math.abs(dy)))*(1/Math.sqrt(1+lean*lean)),t=y-(Rf(x)-rcr*u*u),w=(x+wcv*u*u-c0[0])*nw[0]+(y-c0[1])*nw[1],b=(x-bcv*u*u-b0[0])*nb[0]+(y-b0[1])*nb[1];
@@ -29,7 +29,7 @@ export function field(D){
  const pk=(D.pocket||[]).map(p=>({q:rpoly(p.P,p.r||.02),d:p.d,f:p.f,x:p.x||0}));
  const rl=(D.relevo||[]).map(p=>({q:rpoly(p.P,p.r||.02),d:p.d,f:p.f,x:p.x||0}));
  const F=(x,y,z)=>{let v=smin(low(x,y,z),gh(x,y,z),kj);if(D.bed){const b=D.bed,q=Math.max(Math.abs(x-b.x)-b.lx,Math.abs(z)-b.w,b.y-y);v=smax(v,-q,.03)}if(D.add)v=D.add(x,y,z,v,{smin,smax,ss,cl});
-  for(const p of pk){if(p.f>0?x<p.x:x>p.x)continue;const q=p.q(z,y);if(q<.05)v=smax(v,Math.min(-q,v+p.d),.014)}
+  for(const p of pk){if(p.f==0){if(z<.45)continue;const q=p.q(x,y);if(q<.05){const d=p.d*(p.x0!=null?ss(p.x0,p.x1,x):1);v=smax(v,Math.min(-q,v+d),.014)}continue}if(p.f==2){if(y<p.x)continue;const q=p.q(z,x);if(q<.05)v=smax(v,Math.min(-q,v+p.d),.014);continue}if(p.f>0?x<p.x:x>p.x)continue;const q=p.q(z,y);if(q<.05)v=smax(v,Math.min(-q,v+p.d),.014)}
   for(const p of rl){if(p.f>0?x<p.x:x>p.x)continue;const q=p.q(z,y);if(q<.06)v=smin(v,smax(q,v-p.d,.03),.012)}return v};
  return{F,low,gh,T,Rf,W,Nx,Tx,Ra,nw,nb}}
 

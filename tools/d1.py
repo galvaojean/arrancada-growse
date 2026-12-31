@@ -64,46 +64,45 @@ s=s[:i]+"""// A garagem de verdade começa aqui: a lista antiga fica só para re
 const OLDID=CARS.map(c=>c.id),OLDC=Object.fromEntries(CARS.map(c=>[c.id,c]));
 const DF={};{const N=(id,m,name,tag,hp,kg,red,gears,cyl,d,o={})=>{const b=OLDC.fag,q={...b,id,m,name,tag,hp,kg,red,gears,cyl,rnd:0,pop:0,two:0,scoop:0,gh:0,rl:0,nl:0,vt:0,un:0,tum:0,lift:0,ex:cyl<0?[]:[.34],...o};delete q.def;delete q.dk;delete q.decg;DF[id]=d;return q},K_=(id,o,d)=>{const q={...OLDC.fag,L:4.38,W:1.12,R:.384,wf:.784,wr:.1452,gh:0,rl:0,nl:0,vt:0,un:0,tum:0,lift:0,pop:0,id,...o};delete q.def;delete q.dk;delete q.decg;DF[id]=d;return q};
 CARS.length=0;CARS.push(
+N('boi','hipr','Boitatá W16 Quadriturbo','Hipercarro bicolor, o mais forte da garagem',1600,1980,7100,7,16,{col:'#1450b4',st:'#0b0b0d',wh:10,wc:6,low:1},{ex:[.12,0,-.12],pt:.60}),
+N('cas','supr','Cascavel V10','Supercarro de motor central, grita até 9.000',860,1430,9000,6,10,{col:'#c4161c',st:'#0b0b0d',wh:5,wc:6,low:1},{ex:[.16,-.16],pt:.40}),
+N('gt','gtm','Falena GT Turbo','Gran turismo de frente longa, V8 biturbo',640,1580,7600,7,8,{col:'#5b8fb8',wh:7,wc:0,low:1},{ex:[.5,.4,-.4,-.5]}),
+N('gaviao','supr','Gavião GT Pista','Boxer aspirado, asa alta de corrida',560,1290,9200,6,6,{col:'#f26a1b',st:'#0b0b0d',wh:8,wc:3,kit:1,low:1,sp:3,nm:'8',pl:'GAV-0008'},{sc_:[.985,1.03,.985],fa:'led1',la:'fita',ex:[.12,-.12],pt:.40}),
+N('lobo','sport','Lobo-guará 6 Biturbo','Sedã esportivo, 6 cilindros em linha',560,1680,7300,6,6,{col:'#17181c',wh:7,wc:0,cal:'#1d4fc0',low:1},{ex:[.52,.42,-.42,-.52]}),
+N('onca','wagon','Onça Perua V8','Leva a família e o troféu',650,2040,6800,7,8,{col:'#5a5f66',wh:5,wc:0,cal:'#c4161c',low:1,tint:1},{ex:[.55,-.55]}),
+N('kat','cupm','Raijin R6','Cupê turbo, 6 em linha',470,1430,7800,6,6,{col:'#7fb82a',st:'#0b0b0d',wh:8,wc:0,sp:1,low:1},{ex:[.5,-.5]}),
+N('trov','cupm','Trovão V8','Cupê largo, V8, muito torque',520,1680,6800,6,8,{col:'#c4161c',wh:0,wc:0,low:1},{sc_:[1.035,1.03,1.03],fa:'led4',la:'fita',ex:[.55,.45,-.45,-.55]}),
+N('uru','suvs','Urubu V8 Biturbo','SUV esportivo, alto e bruto',650,2100,6800,7,8,{col:'#d9a514',st:'#0b0b0d',wh:8,wc:0},{ex:[.58,.48,-.48,-.58],pf:.42,pt:.66}),
+N('jag','suvs','Jaguatirica V12','SUV cupê de luxo, som de V12',725,2030,8200,7,6,{col:'#7a0d10',wh:3,wc:1,low:1},{sc_:[1.02,.955,1],fa:'led2',la:'led',ex:[.62,.52,-.52,-.62],pf:.42,pt:.66}),
+N('vaga','eletrico','Vaga-lume E4','Elétrico silencioso, torque na hora',760,2080,6400,4,-1,{col:'#e9eef2',st:'#0b0b0d',wh:9,wc:1}),
+N('saci','gtm','Saci Rotativo Turbo','Leve, ronco picotado, espirro alto',780,1170,9500,5,6,{col:'#7a3fb0',st:'#0b0b0d',wh:4,wc:3,sp:2,low:1},{sc_:[.955,1.0,.965],fa:'led3',la:'fita',ex:[.45]}),
+K_('fag',{name:'Fagulha V12',tag:'Supercarro conceito, muito giro',hp:660,kg:1470,red:8600,gears:6,cyl:6,two:1,ex:[.12,-.12]},{col:'#c9d2d6',wh:0,wc:0}),
+N('jstyle','jota','J Style','O carro do Jean: quadradinho, turbo e teto aberto',265,1150,7000,5,4,{col:'#f3b400',wh:8,wc:0,low:1,tr:1,pl:'JSTYLE'}),
 N('formiga','hatch','Formiga 1.0','Popular do dia a dia, firma no batente',105,880,6500,5,4,{col:'#c4161c',wh:7,wc:1}),
 N('caixa','caixa','Tijolinho 1.6','Quadradinho, leve e barato de preparar',140,840,6600,4,4,{col:'#e9e6df',wh:4,wc:1}),
 N('marmita','seda','Marmita 1.6 Sedã','Família de dia, racha de noite',138,1040,6300,5,4,{col:'#8c9196',wh:1,wc:1}),
 N('perua','perua','Perua Rodoviária 1.8','Porta-malas cheio de som',155,1080,6000,5,4,{col:'#0c5c8a',wh:4,wc:1}),
 N('jipinho','suv','Jipinho 1.4 Turbo','Aventureiro de shopping',178,1240,6000,5,4,{col:'#c9571a',wh:6,wc:6}),
 N('mula','picape','Mula 3.0 Turbo Diesel','Picape de trabalho que anda muito',290,1950,4800,6,4,{col:'#f2f2ee',wh:6,wc:1},{ex:[.6]}),
-N('jstyle','jota','J Style','O carro do Jean: quadradinho, turbo e teto aberto',265,1150,7000,5,4,{col:'#f3b400',wh:8,wc:0,low:1,tr:1,pl:'JSTYLE'}),
-N('vovo','classico','Vovô 4.1 Cupê','Clássico de seis cilindros, conservado na cera',230,1260,5600,4,6,{col:'#0b3b2e',wh:4,wc:1,fin:0},{ex:[.45]}),
-N('trov','muscle','Trovão V8','Largo, V8, muito torque',470,1620,6200,5,8,{col:'#c4161c',wh:0,wc:0,st:'#101114'},{ex:[.55,-.55]}),
-N('kat','cupe','Raijin R6','Turbo grande, 6 em linha',420,1390,7800,5,6,{col:'#1450b4',wh:5,wc:3,sp:1},{ex:[.42],sc_:[1.01,1.02,.985],fa:'led3',la:'led'}),
-N('gt','cupe','Falena GT Turbo','Cupê 2+2, tração total',540,1540,7400,6,6,{col:'#5d6b76',wh:7,wc:0},{ex:[.42,-.42]}),
-N('lobo','sport','Lobo-guará 6 Biturbo','Sedã esportivo, 6 cilindros em linha',540,1680,7300,6,6,{col:'#7a1626',wh:7,wc:0,low:1},{ex:[.5,-.5]}),
-N('onca','wagon','Onça Perua V8','Leva a família e o troféu',640,2040,6800,6,8,{col:'#14508c',wh:10,wc:6,low:1,tint:1},{ex:[.52,-.52]}),
-N('vaga','eletrico','Vaga-lume E4','Elétrico silencioso, torque na hora',760,2080,6400,4,-1,{col:'#c9d2d6',wh:9,wc:1}),
-N('uru','suvs','Urubu V8 Biturbo','SUV esportivo, alto e bruto',620,2100,6800,6,8,{col:'#17181c',wh:8,wc:0},{ex:[.56,-.56],pf:.42,pt:.62}),
-N('jag','suvs','Jaguatirica V12','SUV cupê de luxo, som de V12',725,2030,8200,6,6,{col:'#7a0d10',wh:3,wc:1,low:1},{sc_:[1.02,.965,1],fa:'led2',la:'led',ex:[.58,.5,-.5,-.58],pf:.42,pt:.62}),
-N('gaviao','pista','Gavião GT Pista','Boxer aspirado, asa alta de corrida',560,1290,9200,6,6,{col:'#f26a1b',wh:5,wc:6,kit:1,low:1,sp:3,nm:'8',pl:'GAV-0008'},{ex:[.12,-.12]}),
-N('saci','pista','Saci Rotativo Turbo','Leve, ronco picotado, espirro alto',780,1170,9500,5,6,{col:'#7a3fb0',wh:4,wc:3,sp:2,low:1},{sc_:[.985,1.02,.96],fa:'led4',la:'rubi',ex:[.45]}),
-K_('fag',{name:'Fagulha V12',tag:'Supercarro conceito, muito giro',hp:660,kg:1470,red:8600,gears:6,cyl:6,two:1,ex:[.12,-.12]},{col:'#c4161c',wh:0,wc:0}),
-K_('cas',{name:'Cascavel V10',tag:'Aspirado, grita até 9.000 giros',hp:860,kg:1430,red:9000,gears:6,cyl:10,two:0,ex:[.2,.08,-.08,-.2]},{col:'#7fb82a',wh:8,wc:6,sp:2,low:1}),
-K_('boi',{name:'Boitatá W16 Quadriturbo',tag:'O mais forte da garagem',hp:1600,kg:1980,red:7100,gears:7,cyl:16,two:1,ex:[.1,0,-.1]},{col:'#101114',st:'#c4161c',wh:10,wc:3,kit:1,low:1}),
 N('pipoca','hatch','Pipoca 1K','Popular lendário de mil cavalos',1000,900,8800,5,4,{col:'#f3b400',wh:2,wc:1,pl:'PIP-1000',nc:'#ff7a1c'},{drag:1,ex:[]}),
 N('caia','caixa','Tijolinho Arrancada','Quadrado, turbo de caminhão',720,820,8200,5,4,{col:'#f2f2ee',wh:4,wc:1,st:'#c4161c',gf:3,gc:'#c4161c'},{drag:1,ex:[]}),
-N('trva','muscle','Trovão Arrancada','V8 de pista, só anda em linha reta',1480,1390,7200,4,8,{col:'#17181c',wh:4,wc:1,gf:1,gc:'#f26a1b'},{drag:1,ex:[]}),
-N('vova','classico','Vovô Arrancada','Clássico de pista, seis em linha com turbo',1120,1080,7600,4,6,{col:'#0f4c8a',wh:4,wc:1,gf:3,gc:'#f2f2ee'},{drag:1,ex:[]}),
+N('trva','cupm','Trovão Arrancada','V8 de pista, só anda em linha reta',1480,1390,7200,4,8,{col:'#17181c',wh:4,wc:1,gf:1,gc:'#f26a1b'},{drag:1,ex:[]}),
 N('mulaa','picape','Mula Arrancada','Picape diesel que levanta fumaça preta',1350,1720,5600,5,4,{col:'#c4161c',wh:4,wc:1,sm:'#26282c'},{drag:1,ex:[]}));
 // medidas saem do próprio molde
 for(const c of CARS)if(c.m)c.med=()=>{const I=MD[c.m].info,s=c.sc_||[1,1,1];c.L=I.L*s[0];c.W=I.hw*s[2];c.R=I.R*s[1];c.wf=I.xf/I.L+.5;c.wr=I.xr/I.L+.5;c.ft=()=>I.H*s[1]-.32;c.med=0}}
-const CI=id=>CARS.findIndex(c=>c.id==id);
+const CI=id=>CARS.findIndex(c=>c.id==id),V10='formiga,caixa,marmita,perua,jipinho,mula,jstyle,vovo,trov,kat,gt,lobo,onca,vaga,uru,jag,gaviao,saci,fag,cas,boi,pipoca,caia,trva,vova,mulaa'.split(',');
 """+s[i:]
 r("const defCfg=i=>","const defCfg=i=>({...def0(3),c:i,pl:'GRW-'+(1000+i*173),cal:'#f3c400',dec:1,kit:CARS[i].drag?3:0,tg:CARS[i].drag?1:0,...DF[CARS[i].id]});\nconst defOld=i=>")
-r("if(o&&o.cars){for(let i=o.cars.length","if(o&&o.cars&&!o.v10){const G=o.cars,U=0;let dev=0;const cs=(k,l)=>{let t=0;for(let i=0;i<l;i++)t+=costOf(k,i);return t};o.cars=CARS.map((c,i)=>{const j=OLDID.indexOf(c.id),g=G[j];if(!g)return defCfg(i);const d=defCfg(i);return{...d,...g,c:i,...(c.m&&j>=0?{col:g.col,wh:g.wh}:{})}});G.forEach((g,j)=>{if(g&&g.up&&CI(OLDID[j])<0)for(const k in g.up)dev+=cs(k,g.up[k]|0)});o.cash=(o.cash|0)+Math.round(dev);o.cur=Math.max(0,CI(OLDID[o.cur|0]));o.v10=1;o.dv=Math.round(dev)}if(o&&o.cars){for(let i=o.cars.length")
-r("let S={cash:5000,","let S={v10:1,cash:5000,")
+r("if(o&&o.cars){for(let i=o.cars.length","""if(o&&o.cars&&String(o.ids)!=String(CARS.map(c=>c.id))){const from=o.ids||(o.v10?V10:OLDID),G=o.cars,V9=!o.ids&&!o.v10;let dev=0;const cs=(k,l)=>{let t=0;for(let i=0;i<l;i++)t+=costOf(k,i);return t};o.cars=CARS.map((c,i)=>{const g=G[from.indexOf(c.id)],d=defCfg(i);if(!g)return d;const nv=/^(boi|cas|gt|gaviao|kat|trov|saci|trva)$/.test(c.id)&&!o.ids;return nv||V9&&c.m?{...d,up:g.up||d.up,nick:g.nick||'',pl:g.pl||d.pl,...(nv?{}:{col:g.col})}:{...d,...g,c:i}});G.forEach((g,j)=>{if(g&&g.up&&CI(from[j])<0)for(const k in g.up)dev+=cs(k,g.up[k]|0)});o.cash=(o.cash|0)+Math.round(dev);const u=CI(from[o.cur|0]);o.cur=u<0?2:u}if(o&&o.cars){for(let i=o.cars.length""")
+r("const save=()=>{try{","const save=()=>{S.ids=CARS.map(c=>c.id);try{")
+r("let S={cash:5000,","let S={cash:5000,")
 # rivais, categorias e carros parados
-cut("const BOSS=[","const NAMES","const BOSS=[['Tonho Graxa','formiga','Rei da vila'],['Bia Turbina','caixa','Nunca chega atrasada'],['Seu Ademar','vovo','Corre desde 1978'],['Nando 402','jstyle','Só anda de tanque cheio'],['Carol Pista','kat','Troca de olhos fechados'],['Duda Giro','lobo','Dona da avenida'],['Zé do Torque','trov','O chão treme'],['A Mariposa','gt','Ninguém viu a placa']].map(b=>[b[0],CI(b[1]),b[2]]);\n")
-cut("const KIND={","const TABS=","const KIND={pop:['formiga','caixa','marmita','perua','jipinho','mula','jstyle','vovo'],esp:['trov','kat','gt','lobo','onca','vaga','gaviao','saci','fag','cas','boi'],suv:['jipinho','mula','uru','jag'],arr:['pipoca','caia','trva','vova','mulaa']};\n")
-r("['suv','SUV'],['arr','Arrancada']","['suv','SUV e picape'],['arr','Arrancada']");r("['pop','Populares']","['pop','Dia a dia']")
-r("[[8,-9,'#8e0f14'],[2,-1.5,'#e8e4da'],[12,6.5,'#f3b400'],[20,14,'#1450b4'],[6,22,'#101114'],[4,30,'#0c7a5b'],[13,38,'#7a3fb0'],[7,47,'#c4571a']]","[[8,-9,'#8e0f14'],[1,-1.5,'#e8e4da'],[10,6.5,'#f3b400'],[2,14,'#1450b4'],[14,22,'#101114'],[7,30,'#0c7a5b'],[17,38,'#7a3fb0'],[5,47,'#c4571a']]")
-r("CARS[21],q=new T.Group()","CARS[2],q=new T.Group()")
-r("[[8,-7.9,-3.4,PI/2,'#8e0f14'],[20,7.9,-3.4,PI/2+.05,'#e9e6df'],[12,-8.6,2.6,.5,'#23262b'],[6,8.6,2.6,PI-.5,'#1b3f8a']]","[[8,-7.9,-3.4,PI/2,'#8e0f14'],[1,7.9,-3.4,PI/2+.05,'#e9e6df'],[10,-8.6,2.6,.5,'#23262b'],[3,8.6,2.6,PI-.5,'#1b3f8a']]")
+cut("const BOSS=[","const NAMES","const BOSS=[['Tonho Graxa','formiga','Rei da vila'],['Bia Turbina','caixa','Nunca chega atrasada'],['Seu Ademar','perua','Corre desde 1978'],['Nando 402','jstyle','Só anda de tanque cheio'],['Carol Pista','kat','Troca de olhos fechados'],['Duda Giro','lobo','Dona da avenida'],['Zé do Torque','trov','O chão treme'],['A Mariposa','gt','Ninguém viu a placa']].map(b=>[b[0],CI(b[1]),b[2]]);\n")
+cut("const KIND={","const TABS=","const KIND={esp:['boi','cas','gt','gaviao','lobo','onca','kat','trov','vaga','saci','fag'],pop:['jstyle','formiga','caixa','marmita','perua','jipinho','mula'],suv:['uru','jag','jipinho','mula'],arr:['pipoca','caia','trva','mulaa']};\n")
+r("['suv','SUV'],['arr','Arrancada']","['suv','SUV e picape'],['arr','Arrancada']");r("['todos','Todos'],['pop','Populares'],['esp','Esportivos']","['todos','Todos'],['esp','Esportivos'],['pop','Dia a dia']")
+r("[[8,-9,'#8e0f14'],[2,-1.5,'#e8e4da'],[12,6.5,'#f3b400'],[20,14,'#1450b4'],[6,22,'#101114'],[4,30,'#0c7a5b'],[13,38,'#7a3fb0'],[7,47,'#c4571a']]","[[6,-9,'#8e0f14'],[2,-1.5,'#e8e4da'],[1,6.5,'#f3b400'],[4,14,'#1450b4'],[8,22,'#101114'],[5,30,'#0c7a5b'],[11,38,'#7a3fb0'],[19,47,'#c4571a']]")
+r("CARS[21],q=new T.Group()","CARS[4],q=new T.Group()")
+r("[[8,-7.9,-3.4,PI/2,'#8e0f14'],[20,7.9,-3.4,PI/2+.05,'#e9e6df'],[12,-8.6,2.6,.5,'#23262b'],[6,8.6,2.6,PI-.5,'#1b3f8a']]","[[1,-7.9,-3.4,PI/2,'#8e0f14'],[5,7.9,-3.4,PI/2+.05,'#c9cdd2'],[2,-8.6,2.6,.5,'#23262b'],[4,8.6,2.6,PI-.5,'#1b3f8a']]")
 r("const A={...defCfg(8),","const A={...defCfg(8),");r("B={...defCfg(25),","B={...defCfg(CI('pipoca')),")
 r("await Promise.all([new Promise(o=>new T.TextureLoader()","await Promise.all([new Promise(o=>new T.TextureLoader()")
 r(",bk])",",bk,loadMD()]);for(const c of CARS)c.med&&c.med()")
@@ -111,5 +110,13 @@ r("of 1,4 MB","of 1,4 MB") if "of 1,4 MB" in s else None
 # sons dos novos
 r("const PROF={","const PROF={mula:{n:4,f:62,u:1.3,d:2.6,k:.8,tb:3,ht:.7},mulaa:{n:4,f:56,u:1.6,d:3,k:.75,tb:3,ht:.6,pop:1},vovo:{n:6,f:84,u:.9,d:1.9},vova:{n:6,f:78,u:1.2,d:2.7,tb:3,ht:.75,pop:1},")
 r("Carros: modelo base <a","Carros: desenhos próprios do jogo; supercarros e rodas a partir do <a")
-for a,b in(('20','2'),('22','13'),('9','14'),('21','1')):r("mk("+a+",'#","mk(§"+b+",'#")
+for a,b in(('20','16'),('22','14'),('9','18'),('21','15')):r("mk("+a+",'#","mk(§"+b+",'#")
 s=s.replace("mk(§","mk(")
+
+r("cash:5000,cur:0,","cash:5000,cur:2,")
+r("side_('a',xm,c.R*1.42,1.15,.225)","side_('a',xm+(c.tx_?c.tx_[0]:0),c.R*1.42,1.15*(c.tx_?c.tx_[1]:1),.225*(c.tx_?c.tx_[1]:1))")
+r("side_('n',xm-(k.dec?.42:0),c.R*1.42,.4,.4)","side_('n',xm-(k.dec?(c.tx_?.12:.42):0),c.R*1.42,.4*(c.tx_?.8:1),.4*(c.tx_?.8:1))")
+r("side_('b',xm+.27,c.R*1.42,.86,.17)","side_('b',xm+(c.tx_?.42:.27),c.R*1.42,c.tx_?.62:.86,c.tx_?.125:.17)")
+r("{ex:[.12,0,-.12],pt:.60}","{ex:[.12,0,-.12],pt:.60,pf:.22,tx_:[.30,.62]}")
+r("{ex:[.16,-.16],pt:.40}","{ex:[.16,-.16],pt:.40,pf:.24,tx_:[.26,.68]}")
+r("ex:[.12,-.12],pt:.40}","ex:[.12,-.12],pt:.40,pf:.24,tx_:[.26,.68]}")
