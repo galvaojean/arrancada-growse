@@ -115,4 +115,12 @@ r("const rm=std(WCOL[k.wc],k.wc==1?.2:.32,k.wc==2?.1:.85,DS);","const rm=k.wh==1
 
 r("w.add(new T.Mesh(AS.w_disc,S1.disc2))","w.add(new T.Mesh(AS.w_disc,hero?S1.disco:S1.disc2))")
 r("#tvl[hidden]","#tvl::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#040405e6,#04040500 42%,#04040500 60%,#040405cc)}#tvl[hidden]") if s.count("#tvl[hidden]")==1 else print('sem tvl hidden',s.count("#tvl[hidden]"))
-r("#gHr button{","@media(orientation:landscape) and (min-height:561px){#hud .pd{width:min(19vw,230px)!important;height:130px!important}#hud #bGas{width:min(26vw,300px)!important;height:124px!important}}#gHr button{")
+r('</style>\n<section id="hud"',"""@media(orientation:landscape){#hud{--lh:min(40vh,150px);--lw:min(24vw,260px);--lg:min(40vh,19vw,220px);--ln:min(33vh,118px)}
+#hud.scr #tach,#hud.scr.pad #tach{left:auto!important;right:calc(var(--r) + var(--lw) + 10px);transform:none;bottom:var(--b);width:var(--lg)!important;height:var(--lg)!important}
+#hud #bGas{width:var(--lw)!important;height:var(--lh)!important}
+#hud.scr .pd,#hud.scr #bDn,#hud #bShift{width:min(17vw,170px)!important;height:min(29vh,120px)!important;bottom:calc(var(--b) + var(--lh) + 10px)!important}
+#hud .pd{background:linear-gradient(100deg,#3a3c43d9,#17181cd9 60%)}
+#hud.scr #bNos,#hud.scr.pad #bNos{width:var(--ln)!important;height:var(--ln)!important;border-radius:50%!important;bottom:var(--b)!important;font-size:min(8vh,29px)!important}
+#hud.scr #oil{left:calc(var(--l) + var(--ln) + 10px)!important;bottom:var(--b)!important}
+#hud #bQuit{left:calc(var(--l) + 92px);top:calc(34px + var(--st))}#hud #bCam{right:calc(var(--r) + 92px);top:calc(34px + var(--st))}}
+</style>\n<section id="hud\"""")
