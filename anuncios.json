@@ -1,0 +1,8 @@
+{
+  "anuncios": [
+    { "nome": "GROWSE MKT", "frase": "Marketing em alta rotação", "fundo": "#c92c14", "texto": "#ffffff", "imagem": "" },
+    { "nome": "GROWSE PNEUS", "frase": "Grip que não solta", "fundo": "#f3b400", "texto": "#16171b", "imagem": "" },
+    { "nome": "ESTÉTICA GROWSE", "frase": "Brilho de vitrine", "fundo": "#0d3b5e", "texto": "#ffffff", "imagem": "" },
+    { "nome": "SUA MARCA AQUI", "frase": "Anuncie com a Growse Mkt", "fundo": "#f0ece4", "texto": "#16171b", "imagem": "" }
+  ]
+}

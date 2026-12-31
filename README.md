@@ -6,3 +6,18 @@ Site estático, sem etapa de build.
 - `index.html`: o jogo
 - `net.js`: salas (MQTT para sinalização e WebRTC entre os celulares)
 - `assets/car.glb`: modelo base "Car Concept", de Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0, simplificado e sem logos (`tools/` tem os scripts)
+- `assets/pessoas.bin`: modelos e público já esculpidos (gerado por `tools/bake.py`)
+- `sw.js`: guarda os arquivos pesados no celular, para abrir rápido da segunda vez em diante
+
+## Como trocar as propagandas
+
+Tudo fica em `anuncios.json`. No GitHub, abra o arquivo, toque no lápis, edite e salve. Em cerca de 2 minutos muda no jogo, em todas as pistas.
+
+Cada anúncio tem:
+
+- `nome`: o nome grande da placa
+- `frase`: a frase menor
+- `fundo` e `texto`: as cores, em código como `#c4161c`
+- `imagem`: opcional. Envie um PNG para a pasta `assets` e escreva o caminho, por exemplo `assets/logo.png`
+
+Pode ter quantos anúncios quiser. Eles se revezam nos muros, outdoors, lojas, na faixa da largada, na cena da vitória e no resultado.
