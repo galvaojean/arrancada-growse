@@ -1,12 +1,13 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste de conexão</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <style>body{margin:0;padding:24px 16px;background:#1b1518;color:#fff6ee;font:18px/1.45 system-ui,sans-serif}h1{font-size:30px;margin:0 0 8px}h2{font-size:26px;margin:14px 0}p{margin:6px 0}</style></head><body>
-<h1>Teste de conexão</h1><p>Dois jogadores virtuais tentam se encontrar neste aparelho. Leva até 25 segundos.</p><h2 id="r">Testando…</h2><div id="o"></div>
-<script src="lib/mqtt.min.js"></script><script src="net.js?6"></script><script>{
+<h1>Teste de conexão</h1><p>O teste cria uma TV e 6 celulares virtuais neste aparelho e vê se todos se encontram. Leva até 40 segundos.</p><h2 id="r">Testando…</h2><div id="o"></div>
+<script src="lib/mqtt.min.js"></script><script src="net.js?7"></script><script>{
 const o=document.getElementById('o'),L={},w=(k,t)=>{if(!L[k]){L[k]=document.createElement('p');o.append(L[k])}L[k].textContent=k+': '+t};
 w('3D neste aparelho',document.createElement('canvas').getContext('webgl2')?'sim':'não');w('Tela',innerWidth+' x '+innerHeight+', densidade '+devicePixelRatio);
-const code='teste-'+Math.random().toString(36).slice(2,9),t0=performance.now(),T=()=>((performance.now()-t0)/1000).toFixed(1)+' s';let met=0;
-const side=async n=>{const rm=await (await claude.use('room')).join(code);w('Jogador '+n,'entrou na sala em '+T());let pt=0,at=0,best=1e9;rm.onPeers(({peers})=>{const q=peers.find(p=>!p.sameTab);if(!q)return;const k=q.presence.ck;if(k&&k.t!=pt){pt=k.t;at=Date.now();if(k.e)best=Math.min(best,at-k.e-k.h)}if(!L['Encontro '+n]){w('Encontro '+n,'achou o rival em '+T());met++;if(met==2)document.getElementById('r').textContent='Conexão funcionando'}if(best<1e9)w('Resposta '+n,best+' ms')});setInterval(()=>rm.presence({ck:{t:Date.now(),e:pt,h:pt?Date.now()-at:0}}),400)};
-side(1).catch(()=>w('Jogador 1','não entrou'));setTimeout(()=>side(2).catch(()=>w('Jogador 2','não entrou')),1500);
+const code='turma-t'+Math.random().toString(36).slice(2,8),t0=performance.now(),T=()=>((performance.now()-t0)/1000).toFixed(1)+' s',N=6;let met=0;
+const tv=async()=>{const rm=await(await claude.use('room')).join(code,{star:true,host:true});w('TV','abriu a sala em '+T());rm.onPeers(({peers})=>{const e={};for(const p of peers)if(!p.sameTab&&p.presence.c)e[p.peer]=p.presence.k;rm.presence({h:1,T:e})});rm.presence({h:1,T:{}})};
+const cel=async n=>{const rm=await(await claude.use('room')).join(code,{star:true});let k=0,at={},best=1e9,ok=0,sum=[],me='';rm.onPeers(({peers})=>{const m=peers.find(p=>p.sameTab),h=peers.find(p=>p.presence&&p.presence.h);if(!h||!m)return;const e=h.presence.T&&h.presence.T[m.peer];if(e==null)return;if(!ok){ok=1;met++;w('Celular '+n,'na TV em '+T());if(met==N)document.getElementById('r').textContent='Os '+N+' celulares chegaram na TV'}if(at[e]){const d=performance.now()-at[e];delete at[e];sum.push(d);if(sum.length>20)sum.shift();const o=sum.slice().sort((a,b)=>a-b);w('Resposta '+n,Math.round(o[o.length>>1])+' ms (pior '+Math.round(o[o.length-1])+' ms)')}});setInterval(()=>{k++;at[k]=performance.now();rm.presence({c:1,k})},250)};
+tv().then(()=>{for(let i=1;i<=N;i++)setTimeout(()=>cel(i).catch(()=>w('Celular '+i,'não entrou')),i*500)}).catch(()=>w('TV','não abriu a sala'));
 setInterval(()=>{for(const b in window.__br||{})w('Servidor '+b.split('/')[2],window.__br[b]);w('Ligação direta',window.__p2p?'sim':'não')},500);
-setTimeout(()=>{if(met<2)document.getElementById('r').textContent='Os jogadores não se encontraram'},26000)}
+setTimeout(()=>{if(met<N)document.getElementById('r').textContent='Só '+met+' de '+N+' celulares chegaram na TV'},42000)}
 </script></body></html>
