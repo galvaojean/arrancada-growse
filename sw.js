@@ -1,5 +1,5 @@
 // Guarda no celular os arquivos pesados. Página e anúncios vêm sempre da internet; a cópia só entra se ela falhar.
-const V='ag-d8f69a26';
+const V='ag-3132b26b';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['assets/car.glb','assets/tread.png','assets/pessoas.bin','assets/carros.bin','lib/three.min.js','lib/mqtt.min.js'])).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('ag-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;

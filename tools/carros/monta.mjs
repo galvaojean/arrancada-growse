@@ -16,7 +16,7 @@ export function monta(D,{h=.022,alvo=5200}={}){
  for(const w of D.janelas)win(w.P,w.r||.04,sd,p=>[p[0],p[1]],w.b);
  const wsb=D.wsb||[.70,.585],ty=D.header[1]-(D.wst||.045),by=D.cowl[1]+(D.wsy||.035);win([[0,by-.0],[wsb[0],by],[wsb[1],ty],[0,ty+.012],[-wsb[1],ty],[-wsb[0],by]],.05,fr,p=>[p[2],p[1]]);
  if(D.bp)for(const w of D.bp){const a=rpoly(w,.008);M.cut(p=>a(p[0],p[1]),2,0,t=>t[3]==0&&sd(t))}
- {const a=rpoly([[-wsb[0]-.02,D.cowl[1]-.035],[wsb[0]+.02,D.cowl[1]-.035],[wsb[0]-.01,by+.03],[-wsb[0]+.01,by+.03]],.02);M.cut(p=>a(p[2],p[1]),2,0,t=>t[3]==0&&tn(t,P)[1]>.3&&cy(t,P,0)>D.cowl[0]-.22&&cy(t,P,0)<D.cowl[0]+.09)}
+ {const a=rpoly([[-wsb[0]-.02,D.cowl[1]-.035],[wsb[0]+.02,D.cowl[1]-.035],[wsb[0]-.01,by+.03],[-wsb[0]+.01,by+.03]],.02);M.cut(p=>Math.max(a(p[2],p[1]),p[0]-D.cowl[0]-.075),2,0,t=>t[3]==0&&tn(t,P)[1]>.3&&cy(t,P,0)>D.cowl[0]-.22&&cy(t,P,0)<D.cowl[0]+.3)}
  const blb=D.blb||[.64,.56],t2=D.bltop[1]-(D.blt||.045),b2=D.blbase[1]+(D.bly||.04);if(!D.semvidro)win([[0,b2],[blb[0],b2],[blb[1],t2],[-blb[1],t2],[-blb[0],b2]],.05,bk,p=>[p[2],p[1]]);
  if(D.copa)for(const t of M.T)if(t[3]==0&&cy(t,P,1)>D.copa&&cy(t,P,0)<D.cowl[0]+.02&&cy(t,P,0)>(D.copaX||-9))t[3]=7;
  for(const w of D.lado||[]){const a=rpoly(w.P,w.r||.02);M.cut(p=>a(p[0],p[1])-(w.b||0),2,0,t=>t[3]==0&&cy(t,P,2)>.5&&tn(t,P)[2]>-.2)}
