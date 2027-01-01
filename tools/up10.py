@@ -8,6 +8,6 @@ def cut(a,b,new):
     i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
 exec(open('/home/claude/m/d1.py').read())
 import os
-for f in('d2.py','d3.py','d4.py','d5.py','d6.py'):
+for f in('d2.py','d3.py','d4.py','d5.py','d6.py','d7.py','d8.py'):
     if os.path.exists('/home/claude/m/'+f): exec(open('/home/claude/m/'+f).read())
 open(P,'w').write(s)

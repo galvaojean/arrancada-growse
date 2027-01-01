@@ -31,3 +31,5 @@ Cada anúncio tem:
 - `imagem`: opcional. Envie um PNG para a pasta `assets` e escreva o caminho, por exemplo `assets/logo.png`
 
 Pode ter quantos anúncios quiser. Eles se revezam nos muros, outdoors, lojas, na faixa da largada, na cena da vitória e no resultado.
+- `tools/carros/piloto.mjs`: corpo do piloto do pódio. `node piloto.mjs faz` refaz a malha dentro de `pessoas.bin`
+- A placa marca 402, 804 e 1.050 m, e o percurso real é 1,6 vez maior (`ESTI` em `tools/d7.py`)
