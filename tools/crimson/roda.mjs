@@ -1,5 +1,5 @@
 // Roda aro 19 do Crimson: nove braços em Y, desenho próprio. Eixo z para fora.
-import{lp,cl,PI,cos,sin,M,junta,poe,torno,caixa,tubo,extr,add,sub,cross,norm}from'./geo.mjs';
+import{lp,cl,PI,cos,sin,M,junta,poe,torno,caixa,tubo,extr,add,sub,cross,norm}from'./geo.mjs';import{marca,CLARO,ROXO}from'./marca.mjs';
 export function roda(ri=.2413,fora=.075){const Z=fora,aro=[],mis=[];
  aro.push(torno([[ri+.012,Z+.006],[ri+.010,Z+.011],[ri+.004,Z+.0115],[ri-.001,Z+.008],[ri-.004,Z-.004],[ri-.012,Z-.022],[ri-.016,Z-.05],[ri-.018,Z-.10],[ri-.010,-.09],[ri+.006,-.098]],72));
  // braço: seção em trapézio com quinas quebradas, varrida ao longo de uma linha
@@ -10,6 +10,7 @@ export function roda(ri=.2413,fora=.075){const Z=fora,aro=[],mis=[];
   const b=(k+.5)/N*2*PI;mis.push([poe(caixa([.0012,.0012,.0012],.0002,1),[0,0,0]),{}])}
  aro.push(torno([[.060,Z-.060],[.060,Z-.026],[.056,Z-.0205],[.040,Z-.0195],[.036,Z-.024],[.0335,Z-.024],[.0335,Z-.018]],48));
  mis.push([torno([[.0325,Z-.024],[.0325,Z-.0145],[.031,Z-.013],[.0001,Z-.0125]],40),{c:'#0a0a0c',r:.18}]);
+ {const[a,c]=marca(.040,(s,h,z)=>[s,h,Z-.0127+z],.0016);mis.push([a,CLARO],[c,ROXO])}
  for(let k=0;k<5;k++){const a=k/5*2*PI+PI/9;mis.push([poe(torno([[.0088,-.02],[.0088,.001],[.0074,.0028],[.0045,.0028],[.0045,-.004],[.0001,-.004]],6,{lim:2}),[cos(a)*.0485,sin(a)*.0485,Z-.0205]),{c:'#3a3b40',r:.3,m:.9}])}
  mis.push([poe(tubo([[ri-.012,0,Z-.006],[ri-.030,0,Z+.004]],.0034,8,{tampa:1}),[0,0,0],[0,0,PI/N]),{c:'#111',r:.6}]);
  // disco ventilado com furos escuros

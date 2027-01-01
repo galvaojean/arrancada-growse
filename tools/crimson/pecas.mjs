@@ -1,5 +1,5 @@
 // Peças do Crimson: ópticas, grades, aerodinâmica, espelhos, cabine, cofre e porta-malas. Lado direito (z>0) e espelho.
-import{D,curve,poly,rpoly,ss,smax,smin}from'./forma.mjs';import{field}from'./corpo.mjs';
+import{D,curve,poly,rpoly,ss,smax,smin}from'./forma.mjs';import{field}from'./corpo.mjs';import{cabine as cabineG}from'./cabine.mjs';import{marca,CLARO,ROXO}from'./marca.mjs';
 import{PORTA,CAPO,TAMPA,FAROL,LANT,BOCA,AR,VID}from'./lataria.mjs';
 import{lp,cl,PI,cos,sin,add,sub,cross,norm,len,dot,M,junta,poe,esp,par,grade,caixa,bolha,torno,tubo,extr,isca,menos,rot,limpa,racha}from'./geo.mjs';
 const S=field({...D,pocket:null}),F=S.F,Rf=curve(D.roof);
@@ -39,6 +39,7 @@ export function pecas(car){let dentro=0;const b=(pn,mt,...a)=>car.bota(pn,mt=='m
   for(const[z,pn]of[[.40,'tampa'],[.455,'tampa'],[.51,'tampa'],[.565,'tampa'],[.665,'fixo'],[.715,'fixo'],[.765,'fixo']])fio([[z-.014,.838],[z+.016,.888]],tras,[.014,0,0],[.0085,.004],'luzT',pn,{c:'#ffffff'},8);
   fio([[.35,.8335],[.60,.817]],tras,[.012,0,0],.0032,'luzT','tampa',{c:'#ffffff'});fio([[.63,.8155],[.785,.8135]],tras,[.012,0,0],.0032,'luzT','fixo',{c:'#ffffff'});
   fio([[.64,.8985],[.785,.8955]],tras,[.012,0,0],.0036,'luzA','fixo',{c:'#ffffff'})}
+ {const[a,c]=marca(.060,(s,h,z)=>{const p=fre(-s,.765+h),n=gr(p);return add(p,n,.0012+z)},.0026);b('fixo','misto',a,CLARO);b('fixo','misto',c,ROXO)}
  {const p0=tras(0,.86);b('tampa','misto',texto('GROWSE',.036,(s,h,z)=>{const p=tras(s,.861+h);return add(p,[-1,0,0],.0015+z)},.17,.003,.34),MET)}
  // refletores e sensores
  dois('fixo','misto',poe(caixa([.004,.011,.055],.003,1),add(tras(.70,.44),[-.001,0,0]),[0,.42,0]),{c:'#7a0a0c',r:.2});
@@ -84,51 +85,13 @@ export function pecas(car){let dentro=0;const b=(pn,mt,...a)=>car.bota(pn,mt=='m
   let[La,Re]=face(meio,(c,n)=>n[2]>.2&&c[2]>.4&&c[1]>.22);for(const f of vid)La=racha(La,p=>f(p[0],p[1]))[1];let x;[x,La]=racha(La,p=>pd(p[0],p[1]));G.pd=x;[x,La]=racha(La,p=>pt(p[0],p[1]));G.pt=x;
   let[Fr,R2]=face(Re,(c,n)=>n[0]>.2&&c[0]<1.3&&c[0]>.1&&c[1]>.90);Fr=racha(Fr,p=>wb(p[2],p[1]))[1];let[Tr,R3]=face(R2,(c,n)=>n[0]<-.12&&c[0]<-1.6);Tr=racha(Tr,p=>tb(p[2],p[1]))[1];[x,Tr]=racha(Tr,p=>Math.max(ta(p[2],p[1]),.62-p[1]));G.tampa=x;let[Ca,R4]=face(R3,(c,n)=>n[1]>.3&&c[0]>1.0&&c[1]>.6);G.capo=racha(Ca,p=>cp(p[0],p[2]))[0];
   G.fixo=face(junta(La,Fr,Tr,R4),(c,n)=>c[1]>.34&&!(c[0]>1.0&&c[1]<.9))[0];
-  for(const q in G){let m=G[q];m={p:m.p,n:m.n.map(v=>v.map(x=>-x)),i:m.i.map((_,i)=>m.i[i%3==1?i+1:i%3==2?i-1:i])};const teto=(p)=>p[1]>1.0?[.075,.075,.08]:[.018,.018,.02];dois(q,'misto',menos(m,q=='fixo'?1500:q=='pd'||q=='pt'?420:360,{err:.006}),q=='capo'||q=='tampa'?{c:'#141416',r:.8}:{cf:teto,r:.92})}}
+  for(const q in G){let m=G[q];m={p:m.p,n:m.n.map(v=>v.map(x=>-x)),i:m.i.map((_,i)=>m.i[i%3==1?i+1:i%3==2?i-1:i])};const teto=(p)=>p[1]>1.0?[.20,.19,.18]:[.018,.018,.02];dois(q,'misto',menos(m,q=='fixo'?1500:q=='pd'||q=='pt'?420:360,{err:.006}),q=='capo'||q=='tampa'?{c:'#141416',r:.8}:{cf:teto,r:.92})}}
  dentro=0;
  // caixas de roda
  for(const a of[D.xf,D.xr]){const Ra=S.Ra+.012,N=30,A=[],B=[];for(let i=0;i<=N;i++){const t=-.38+(PI+.76)*i/N,x=a+cos(t)*Ra,y=D.R+sin(t)*Ra,p=lad(x,Math.max(y,.2));A.push([x,y,(p?p[2]:.86)-.030]);B.push([x,y,.46])}dois('fixo','misto',faixa(A,B),{c:'#0a0a0b',r:.95});const m=M();m.p.push([a,D.R,.46]);m.n.push([0,0,1]);for(const p of B){m.p.push(p);m.n.push([0,0,1])}for(let i=0;i<N;i++)m.i.push(0,1+i,2+i);dois('fixo','misto',m,{c:'#070708',r:.95})}
  // assoalho por baixo
  b('fixo','misto',poe(caixa([1.98,.012,.70],.01,1),[0,.150,0]),{c:'#09090a',r:.9});
- dentro='mistoI';cabine();dentro='mistoM';cofre();mala();dentro=0;
- function cabine(){
-  const rb=(p,h,r)=>{const q=p.map((v,i)=>Math.abs(v)-h[i]+r);return Math.hypot(Math.max(q[0],0),Math.max(q[1],0),Math.max(q[2],0))+Math.min(Math.max(...q),0)-r},g=(p,c,a)=>{const x=p[0]-c[0],y=p[1]-c[1];return[x*cos(a)+y*sin(a),-x*sin(a)+y*cos(a),p[2]-c[2]]};
-  // banco concha com encosto integrado
-  const inc=.30,ban=(x,y,z)=>{const p=[x,y,z],az=Math.abs(z);const a=g(p,[.02,.105,0],.10);let v=rb([a[0],a[1]+.02*Math.cos(cl(z/.17,-1,1)*PI/2),a[2]],[.255,.060,.185],.05);
-   v=smin(v,rb(g([x,y,az],[.03,.150,.205],.08),[.235,.062,.042],.038),.035);const e=g(p,[-.225,.12,0],inc),s=e[1];const w=lp(.205,.165,cl((s-.25)/.4,0,1))-.035*ss(.55,.72,s);v=smin(v,rb([e[0]+.015*Math.cos(cl(z/.16,-1,1)*PI/2),s-.33,z],[.052,.34,w],.045),.05);
-   v=smin(v,rb([e[0]-.045,s-.29,az-lp(.215,.185,cl(s/.5,0,1))],[.062,.215,.036],.034),.035);v=smin(v,rb([e[0]-.015,s-.735,z],[.050,.095,.115],.045),.045);v=smax(v,-rb([e[0],s-.635,z],[.2,.020,.062],.018),.012);return v};
-  const cor=(px,pz)=>(p)=>{const q=[p[0]-px,p[1]-(.19+.0),p[2]-pz],e=g(q,[-.225,.12,0],inc),az=Math.abs(q[2]);const cos1=Math.abs(az-.142)<.006&&(e[1]<.60&&e[1]>.02&&e[0]>.01||q[1]>.12&&q[0]>-.16),fa=az<.142&&(e[0]>0&&e[1]<.62||q[1]>.11);if(cos1)return hexl('#a30f1d');return fa?hexl('#101014'):hexl('#1a1a1e')};
-  const hexl=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};return[f(n>>16),f(n>>8&255),f(n&255)]};
-  const B=isca(ban,[-.52,-.02,-.30],[.36,1.02,.30],.017,3000,1);for(const z of[.37,-.37]){b('fixo','misto',poe(B,[-.10,.19,z]),{cf:cor(-.10,z),r:.7});b('fixo','misto',poe(caixa([.20,.03,.17],.012,1),[-.10,.19,z]),PRE);
-   b('fixo','misto',tubo([[-.40,.30,z+Math.sign(z)*.235],[-.43,.80,z+Math.sign(z)*.22],[-.45,1.12,Math.sign(z)*.66]],[.022,.0015],6),COS)}
-  // banco de trás
-  const tr=(x,y,z)=>{const p=[x,y,z];let v=rb(g(p,[.06,.10,0],.10),[.25,.065,.60],.05);const e=g(p,[-.21,.10,0],.38);v=smin(v,rb([e[0],e[1]-.31,z],[.06,.31,.60],.05),.05);for(const c of[-.40,.40,0]){v=smin(v,rb([e[0]-.005,e[1]-.69,z-c],[.045,.075,.115],.04),.02);if(c)v-=.0}const u=Math.min(Math.abs(Math.abs(z)-.20),9);v+=.010*Math.exp(-Math.pow(u/.014,2));return v};
-  b('fixo','misto',poe(isca(tr,[-.56,-.02,-.66],[.36,.95,.66],.026,2200,1),[-.98,.235,0]),{c:'#17171b',r:.75});
-  // painel
-  const pai=(x,y,z)=>{const az=Math.abs(z),cur=.10*Math.pow(az/.66,3);let v=rb([x+cur-.02,y-.02,z],[.17,.085,.665],.05);v=smin(v,rb([x+cur+.05,y+.13,z],[.10,.12,.64],.05),.05);v=smin(v,rb(g([x,y,z+.36],[-.10,.095,0],-.10),[.075,.028,.165],.025),.05);v=smax(v,-rb([x+cur+.155,y+.005,z],[.05,.010,.60],.006),.006);return v};
-  const Q=[.86,.795,0];b('fixo','misto',poe(isca(pai,[-.34,-.30,-.70],[.24,.18,.70],.022,2800,1),Q),{cf:p=>p[1]>.835?hexl('#0d0d10'):hexl('#17171a'),r:.82});
-  b('fixo','misto',poe(caixa([.012,.004,.60],.003,1),[.735,.789,0]),{c:'#8a8d93',r:.3,m:1});
-  const amb=[];for(let i=0;i<=20;i++){const z=lp(-.62,.62,i/20);amb.push([.708-.10*Math.pow(Math.abs(z)/.66,3),.766,z])}b('fixo','luzI',tubo(amb,.0028,6),{c:'#ff2030'});
-  for(let i=-3;i<4;i++){}
-  // telas: quadro e central, com textura própria (u 0-0,5 quadro; 0,5-1 central)
-  const tela=(c,w,h,e,u0,u1)=>{const m=M(),Y=[[ -h,-w],[ -h,w],[h,w],[h,-w]];for(const[y,z]of Y){m.p.push(add(rot([0,y,z],e),c));m.n.push(rot([-1,0,0],e))}m.i=[0,1,2,0,2,3];m.u=[[u0,0],[u1,0],[u1,1],[u0,1]];return m};
-  {const e=[0,0,-.22];b('fixo','tela',tela([.664,.893,-.36],.125,.044,e,0,.5),{});b('fixo','misto',poe(caixa([.007,.052,.135],.006,1),[.6725,.892,-.36],e),PIA);const f=[0,.14,-.26];b('fixo','tela',tela([.690,.852,.02],.128,.074,f,.5,1),{});b('fixo','misto',poe(caixa([.006,.080,.135],.006,1),add([.690,.852,.02],[.0085,.001,.001]),f),PIA)}
-  // volante de base reta
-  {const c=[.545,.775,-.36],e=[0,0,-.36],V=[];for(let i=0;i<48;i++){const a=i/48*2*PI;let y=sin(a)*.182,z=cos(a)*.184;if(y<-.138)y=-.138-(-.138-y)*.12;V.push([0,y,z])}const ob=m=>poe(m,c,e);b('fixo','misto',ob(tubo(V,.0158,10,{f:1,up:[1,0,0]})),{cf:p=>{const q=rot(sub(p,c),[0,0,.36]);return q[1]>.168&&Math.abs(q[2])<.012?hexl('#a30f1d'):hexl('#0e0e11')},r:.85});
-   b('fixo','misto',ob(poe(bolha([.026,.052,.066],.55,20,12),[.010,-.004,0])),{c:'#131316',r:.55});for(const s of[1,-1]){b('fixo','misto',ob(poe(caixa([.008,.019,.055],.007,1),[.010,-.004,s*.115])),{c:'#111114',r:.4});b('fixo','misto',ob(poe(caixa([.0025,.012,.026],.002,1),[-.001,-.003,s*.098])),{c:'#5b5e64',r:.3,m:.8});b('fixo','misto',ob(poe(caixa([.003,.048,.018],.003,1),[.045,.045,s*.128],[0,0,0])),{c:'#a9adb4',r:.25,m:1})}b('fixo','misto',ob(poe(caixa([.007,.05,.016],.006,1),[.010,-.085,0])),{c:'#111114',r:.4});
-   b('fixo','misto',poe(tubo([[.02,0,0],[.25,-.09,0]],.032,12),c),PRE);b('fixo','misto',ob(texto('G',.030,(s,h,z)=>[-.0155-z,h-.002,s],.17,.002)),MET)}
-  // console
-  const con=(x,y,z)=>{let v=rb([x,y-lp(.0,.09,ss(-.1,.45,x)),z],[.52,.115,.115],.03);v=smin(v,rb([x+.33,y-.13,z],[.17,.035,.095],.03),.03);for(const c of[.02,-.085])v=smax(v,-(Math.hypot(x-c-.02,z-.045)-.037),.006);return v};b('fixo','misto',poe(isca(con,[-.58,-.16,-.16],[.58,.26,.16],.018,1400,1),[.19,.37,0]),{c:'#111114',r:.45});
-  b('fixo','misto',poe(caixa([.030,.018,.014],.009,2),[.36,.575,-.035],[0,0,.3]),{c:'#c9ccd1',r:.25,m:1});b('fixo','misto',poe(caixa([.09,.003,.05],.002,1),[.34,.540,-.02],[0,0,.17]),PIA);
-  for(const[x,z,w]of[[.80,-.30,.024],[.80,-.41,.034]])b('fixo','misto',poe(caixa([.006,.045,w],.004,1),[x,.36,z],[0,0,-.45]),MET);
-  b('fixo','misto',poe(caixa([1.0,.012,.66],.01,1),[-.08,.200,0]),CAR);
-  // forro das portas: apoio, puxador, fio de luz e alto-falante
-  const porta=(pn,x0,x1,y0)=>{const c=(x0+x1)/2,p=lad(c,.62),z=p[2]-.052,Lx=(x1-x0)/2;const ap=isca((x,y,z)=>{let v=rb([x,y,z],[Lx*.86,.030,.040],.024);v=smin(v,rb([x,y+.13,z-.018],[Lx*.80,.16,.012],.010),.03);v=smin(v,rb([x,y-.13,z-.022],[Lx*.92,.09,.010],.009),.03);return v},[-Lx-.03,-.33,-.06],[Lx+.03,.26,.05],.020,700,1);dois(pn,'misto',poe(ap,[c,.625,z]),{cf:p=>p[1]>.70?hexl('#0c0c0f'):hexl('#16161a'),r:.8});const q=[];for(let i=0;i<=8;i++)q.push([lp(x0+.06,x1-.04,i/8),.742+.012*i/8,z-.012]);dois(pn,'luzI',tubo(q,.0024,5),{c:'#ff2030'});dois(pn,'misto',poe(torno([[.075,0],[.075,-.006],[.068,-.009],[.0001,-.008]],24),[x1-.13,.42,z+.012],[0,PI,0]),{c:'#1f2024',r:.6});dois(pn,'misto',poe(caixa([.055,.009,.006],.005,1),[x1-.20,.700,z-.018]),MET)};
-  porta('pd',-.235,.86);porta('pt',-.86,-.29);
-  // espelho interno
-  b('fixo','misto',poe(caixa([.010,.030,.115],.010,1),[.455,1.255,0],[0,.10,.1]),PRE);b('fixo','misto',poe(caixa([.001,.025,.108],.001,1),[.4435,1.253,0],[0,.10,.1]),{c:'#dfe5ea',r:.03,m:1});b('fixo','misto',tubo([[.455,1.275,0],[.47,1.33,0]],.010,8),PRE);
-  // tampão do porta-malas
-  b('fixo','misto',poe(caixa([.20,.010,.56],.008,1),[-1.60,.975,0]),CAR)}
+ dentro='mistoI';cabineG(b,dois,{couro:'#74503d',linha:'#c9a58c',texto,z:(x,y)=>lad(x,y)[2],portas:{pd:[-.235,.86],pt:[-.86,-.29]}});dentro='mistoM';cofre();mala();dentro=0;
  function cofre(){
   const y0=.50,W=[];{const A=amostra(encolhe(CAPO,.026),64),a=A.map(q=>{const p=cima(q[0],q[1]);return add(p,[0,-1,0],.045)}),c=A.map(q=>[q[0],y0,q[1]]);b('fixo','misto',du(faixa(a,c,1)),{c:'#101012',r:.8});const m=M();m.p.push([1.5,y0,0]);m.n.push([0,1,0]);for(const p of c){m.p.push(p);m.n.push([0,1,0])}for(let i=0;i<64;i++)m.i.push(0,1+(i+1)%64,1+i);b('fixo','misto',du(m),{c:'#0a0a0b',r:.9})}
   const cx=(h,p,o,r=.02,e=[0,0,0],k=2)=>b('fixo','misto',poe(caixa(h,r,k),p,e),o);
